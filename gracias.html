@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Bienvenido a Mr. Alex IA! 🎓</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #07071a;
+    --surface: #10102a;
+    --border: #1e1e4a;
+    --indigo: #6366f1;
+    --violet: #8b5cf6;
+    --cyan: #06b6d4;
+    --green: #22c55e;
+    --text: #e8e8f8;
+    --muted: #6b6b9a;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(34,197,94,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 52px 44px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 0 80px rgba(34,197,94,0.08), 0 24px 48px rgba(0,0,0,0.4);
+    text-align: center;
+  }
+
+  .success-badge {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 24px;
+    animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 8px 32px rgba(34,197,94,0.35);
+  }
+
+  @keyframes pop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 36px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  .access-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .access-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .access-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .copy-btn {
+    background: rgba(99,102,241,0.15);
+    border: 1px solid rgba(99,102,241,0.3);
+    color: var(--indigo);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .copy-btn:hover {
+    background: rgba(99,102,241,0.25);
+  }
+
+  .copy-btn.copied {
+    background: rgba(34,197,94,0.15);
+    border-color: rgba(34,197,94,0.3);
+    color: var(--green);
+  }
+
+  .enter-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--indigo), var(--violet));
+    border: none;
+    border-radius: 14px;
+    padding: 17px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    margin-bottom: 16px;
+    letter-spacing: 0.3px;
+  }
+
+  .enter-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(99,102,241,0.4);
+  }
+
+  .steps {
+    margin: 28px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .step-num {
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(135deg, var(--indigo), var(--violet));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .whatsapp-btn {
+    width: 100%;
+    background: #25D366;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .whatsapp-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(37,211,102,0.3);
+  }
+
+  .footer-note {
+    margin-top: 24px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 36px 24px; }
+    .title { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas class="confetti" id="confetti"></canvas>
+
+<div class="card">
+  <div class="success-badge">🎉</div>
+  <div class="title">¡Pago exitoso!</div>
+  <p class="subtitle">Bienvenido a Mr. Alex IA. Tu maestro de inglés personal ya está listo para ti.</p>
+
+  <div class="divider"></div>
+
+  <div class="access-box">
+    <div class="access-label">🔗 Link de acceso</div>
+    <div class="access-value">
+      <span style="font-size:0.9rem;color:#a5b4fc">mr-alex-ia.tiiny.site</span>
+      <button class="copy-btn" onclick="copyLink()">Copiar</button>
+    </div>
+  </div>
+
+  <div class="access-box">
+    <div class="access-label">🔐 Tu contraseña de acceso</div>
+    <div class="access-value">
+      <span id="password">alexenglish2024</span>
+      <button class="copy-btn" onclick="copyPassword()">Copiar</button>
+    </div>
+  </div>
+
+  <a href="https://mr-alex-ia.tiiny.site" target="_blank" class="enter-btn">
+    🚀 Entrar a Mr. Alex IA ahora
+  </a>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <span>Haz clic en <strong style="color:#e0e0f0">"Entrar a Mr. Alex IA"</strong> arriba</span>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <span>Escribe tu contraseña: <strong style="color:#e0e0f0">alexenglish2024</strong></span>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <span>¡Empieza a aprender inglés con tu maestro de IA personal! 🎓</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <a href="https://wa.me/525533949192?text=Hola!%20Acabo%20de%20pagar%20Mr.%20Alex%20IA%20y%20quiero%20confirmar%20mi%20acceso%20😊" target="_blank" class="whatsapp-btn">
+    💬 ¿Necesitas ayuda? Escríbenos por WhatsApp
+  </a>
+
+  <p class="footer-note">Guarda esta página o toma captura de pantalla con tu contraseña. Tu suscripción se renueva automáticamente cada mes.</p>
+</div>
+
+<script>
+function copyLink() {
+  navigator.clipboard.writeText('https://mr-alex-ia.tiiny.site');
+  const btn = event.target;
+  btn.textContent = '✓ Copiado';
+  btn.classList.add('copied');
+  setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000);
+}
+
+function copyPassword() {
+  navigator.clipboard.writeText('alexenglish2024');
+  const btn = event.target;
+  btn.textContent = '✓ Copiado';
+  btn.classList.add('copied');
+  setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000);
+}
+
+// Confetti animation
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const pieces = [];
+const colors = ['#6366f1', '#8b5cf6', '#06b6d4', '#22c55e', '#f59e0b', '#ec4899'];
+
+for (let i = 0; i < 120; i++) {
+  pieces.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height,
+    w: Math.random() * 10 + 5,
+    h: Math.random() * 6 + 3,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    speed: Math.random() * 3 + 1,
+    angle: Math.random() * 360,
+    spin: Math.random() * 4 - 2,
+    opacity: Math.random() * 0.8 + 0.2
+  });
+}
+
+let frame = 0;
+function animate() {
+  if (frame > 200) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  pieces.forEach(p => {
+    p.y += p.speed;
+    p.angle += p.spin;
+    p.opacity -= 0.003;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, p.opacity);
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.angle * Math.PI / 180);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+    ctx.restore();
+  });
+  frame++;
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
